@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Barışalım mı?</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb3c6, #ffdde1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 3em;
+      color: #333;
+      margin-bottom: 50px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+    #evet {
+      background: #4CAF50;
+      color: white;
+    }
+    #hayir {
+      background: #f44336;
+      color: white;
+      position: absolute;
+    }
+    #mesaj {
+      margin-top: 30px;
+      font-size: 2em;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>Barışalım mı?</h1>
+  <div>
+    <button id="evet">Evet</button>
+    <button id="hayir">Hayır</button>
+  </div>
+  <div id="mesaj"></div>
+
+  <script>
+    const evetBtn = document.getElementById("evet");
+    const hayirBtn = document.getElementById("hayir");
+    const mesaj = document.getElementById("mesaj");
+
+    evetBtn.addEventListener("click", () => {
+      mesaj.innerHTML = "Yaşasın, barıştık 🥳🎉";
+    });
+
+    hayirBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * window.innerWidth - 100);
+      const y = Math.floor(Math.random() * window.innerHeight - 100);
+      hayirBtn.style.left = x + "px";
+      hayirBtn.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
